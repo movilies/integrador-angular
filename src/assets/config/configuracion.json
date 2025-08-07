@@ -1,0 +1,12 @@
+{
+    "grupo":"integradorws-produccion-cordoba",
+    "baseUrl": "https://academico.unicordoba.edu.co/integrador-rest/servicios/",
+    "configuracionMsal ":{
+      "clientID": "2aaa1718-fa97-4ceb-b1eb-bdd210826b76",
+      "authority": "https://login.microsoftonline.com/70986ee4-5379-4586-bd23-5a90b4ec2c0e",
+      "redirectUri": "https://academico.unicordoba.edu.co/integrador-web/load",
+      "postLogoutRedirectUri": "https://academico.unicordoba.edu.co/integrador-web/",
+      "unprotectedResources": ["https://academico.unicordoba.edu.co/integrador-rest/servicios/"]
+    }
+  
+  }

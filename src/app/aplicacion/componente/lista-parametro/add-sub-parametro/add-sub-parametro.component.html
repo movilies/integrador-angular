@@ -1,0 +1,201 @@
+<form method="POST" [formGroup]="fGeneral">
+    <div class="animated fadeIn">
+        <div class="row">
+            <!--/.col-->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <strong>Array de parámetros ( ) </strong>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="container-fluid">
+
+
+                            <div class="col-12">
+
+                                <div class="row">
+                                    <div class="form-group  col-12 col-md-2">
+                                        <label for="orden">Orden</label>
+                                        <input type="text" class="form-control" id="orden" name="orden"
+                                            formControlName="orden" [(ngModel)]="subParametroServicio.orden"
+                                            [ngClass]="{'is-invalid': fGeneral.get('orden').errors && fGeneral.get('orden').dirty ,'is-valid': !fGeneral.get('orden').errors}"
+                                            required inputmode="numeric" autofocus style="text-align:right">
+                                        <div class="invalid-feedback"
+                                            *ngIf="fGeneral.get('orden').hasError('required')">
+                                            <small>Campo requerido</small></div>
+                                    </div>
+
+                                    <div class="form-group col-12 col-md-4">
+                                        <label for="parametro">Nombre</label>
+                                        <input type="text" class="form-control" id="parametro" name="parametro"
+                                            placeholder="Ingrese el nombre del parámetro" formControlName="parametro"
+                                            [(ngModel)]="subParametroServicio.parametro"
+                                            [ngClass]="{'is-invalid': fGeneral.get('parametro').errors && fGeneral.get('parametro').dirty ,'is-valid': !fGeneral.get('parametro').errors}"
+                                            required autofocus>
+                                        <div class="invalid-feedback"
+                                            *ngIf="fGeneral.get('parametro').hasError('required')">
+                                            <small>Campo requerido</small></div>
+                                    </div>
+
+                                    <div class="form-group col-12 col-md-5">
+                                        <label for="aliasColumna">Alias</label>
+                                        <input type="text" class="form-control" id="aliasColumna" name="aliasColumna"
+                                            placeholder="Ingrese el alias para la columna"
+                                            formControlName="aliasColumna"
+                                            [(ngModel)]="subParametroServicio.aliasColumna"
+                                            [ngClass]="{'is-invalid': fGeneral.get('aliasColumna').errors && fGeneral.get('aliasColumna').dirty ,'is-valid': !fGeneral.get('aliasColumna').errors}"
+                                            required autofocus>
+                                        <div class="invalid-feedback"
+                                            *ngIf="fGeneral.get('aliasColumna').hasError('required')">
+                                            <small>Campo requerido</small></div>
+                                    </div>
+
+
+                                    <div class="form-group col-12 col-md-1">
+                                        <label for="obligatorio">Obligatorio</label>
+                                        <input type="checkbox" class="form-control" id="obligatorio" name="obligatorio"
+                                            formControlName="obligatorio"
+                                            [(ngModel)]="subParametroServicio.obligatorio"
+                                            [ngClass]="{'is-invalid': fGeneral.get('obligatorio').errors && fGeneral.get('obligatorio').dirty ,'is-valid': !fGeneral.get('obligatorio').errors}"
+                                            autofocus>
+                                    </div>
+
+
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-12 col-md-6">
+                                        <label for="tipoDato">Tipo de dato</label>
+                                        <select class="form-control" id="tipoDato" formControlName="tipoDato"
+                                            [(ngModel)]="subParametroServicio.tipoDato" required>
+                                            <option value="ARRAY">ARRAY</option>
+                                            <option value="OBJETO">OBJETO</option>
+                                            <ng-template [ngIf]="!subParametroServicio.listaArray">
+                                                <option value="DATE">DATE</option>
+                                                <option value="INTEGER">INTEGER</option>
+                                                <option value="NUMERICO">NUMERIC</option>
+                                                <option value="OTRO">OTRO</option>
+                                                <option value="SMALLINT">SMALLINT</option>
+                                                <option value="STRING">STRING</option>
+                                            </ng-template>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-12 col-md-6">
+                                        <label for="longitudFormato">Longitud</label>
+                                        <input type="text" class="form-control" id="longitudFormato"
+                                            name="longitudFormato" placeholder="Ingrese la longitud del parámetro"
+                                            formControlName="longitudFormato"
+                                            [(ngModel)]="subParametroServicio.longitudFormato"
+                                            [ngClass]="{'is-invalid': fGeneral.get('longitudFormato').errors && fGeneral.get('longitudFormato').dirty ,'is-valid': !fGeneral.get('longitudFormato').errors}"
+                                            required inputmode="numeric" autofocus>
+                                        <div class="invalid-feedback"
+                                            *ngIf="fGeneral.get('longitudFormato').hasError('required')">
+                                            <small>Campo requerido</small></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-12">
+                                        <label for="descripcion">Descripción</label>
+                                        <textarea id="descripcion" name="descripcion" rows="3" class="form-control"
+                                            placeholder="Breve descripción del parámetro" formControlName="descripcion"
+                                            [(ngModel)]="subParametroServicio.descripcion"
+                                            [ngClass]="{'is-invalid': fGeneral.get('descripcion').errors && fGeneral.get('descripcion').dirty ,'is-valid': !fGeneral.get('descripcion').errors}"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="form-group col-12 col-md-6">
+                                        <label for="valorFijo">Valor fijo</label>
+                                        <input type="text" class="form-control" id="valorFijo" name="valorFijo"
+                                            placeholder="Ingrese el valor predeterminado para la columna"
+                                            formControlName="valorFijo" [(ngModel)]="subParametroServicio.valorFijo"
+                                            [ngClass]="{'is-invalid': fGeneral.get('valorFijo').errors && fGeneral.get('valorFijo').dirty ,'is-valid': !fGeneral.get('valorFijo').errors}">
+                                    </div>
+
+
+                                    <div class="form-group col-12 col-md-6" *ngIf="!(subParametroServicio.tipoDato == 'ARRAY' ||subParametroServicio.tipoDato == 'OBJETO')">
+                                        <label for="equivalencia">Equivalencia de datos</label>
+                                        <select class="form-control" id="equivalencia" name="equivalencia"
+                                            formControlName="equivalencia"
+                                            [(ngModel)]="subParametroServicio.idEquivalencia">
+                                            <option></option>
+                                            <option *ngFor="let attEquVO of listadoEquivalencia" [value]="attEquVO.id">
+                                                {{attEquVO.nombre}}</option>
+                                        </select>
+                                        <input type="hidden" id="listaArray" name="listaArray"
+                                            formControlName="listaArray" [(ngModel)]="subParametroServicio.idListaPadre">
+                                    </div>
+                                    <div class="form-group col-12 col-md-6" *ngIf="(subParametroServicio.tipoDato == 'ARRAY'||subParametroServicio.tipoDato == 'OBJETO' )">
+                                        <input type="hidden" id="equivalencia" name="equivalencia"
+                                            formControlName="equivalencia" [(ngModel)]="subParametroServicio.idEquivalencia">
+                                        <label for="listaArray">Listado Array</label>
+                                        <select class="form-control" id="listaArray" name="listaArray"
+                                            formControlName="listaArray" 
+                                            [(ngModel)]="subParametroServicio.idListaPadre" 
+                                            (change)="onChange($event.target.value)"
+                                            >
+                                            <option></option>
+                                            <option value="-1">Agregar nueva lista de array</option>
+                                            <option *ngFor="let lt of listadoListaParametro" value="{{lt.id}}">{{lt.nombre}}</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <div class="row" *ngIf="subParametroServicio.idListaPadre">
+                                    <div class="col-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="alert alert-info" role="alert">
+                                                        El tipo <strong>ARRAY</strong> requiere un listado adicional de parámetros, puede elegir un listado existente o crear uno desde cero. 
+                                                        Si decide agregar uno nuevo deberá digitar el <strong>Código</strong> y el <strong>Nombre</strong> del listado. 
+                                                        Los ítems(sub-parámetros) de este listado los podrá gestionar mediante el botón&nbsp;&nbsp;
+                                                        <i class="fa fa-list-ol" style="font-size:16px; color:firebrick"  aria-hidden="true"></i>&nbsp;&nbsp;(Listar parámetros del servicio)
+                                                        después de registrar en esta funcionalidad.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-12 col-md-4">
+                                                <label for="codigoLista"><strong>Código lista</strong></label>
+                                                <input type="text" class="form-control" id="codigoLista" name="codigoLista"
+                                                    placeholder="Ingrese el código para el listado de Array"
+                                                    formControlName="codigoLista" [(ngModel)]="subParametroServicio.codigoColumna"
+                                                    [ngClass]="{'is-invalid': fGeneral.get('codigoLista').errors && fGeneral.get('codigoLista').dirty ,'is-valid': !fGeneral.get('codigoLista').errors}">
+                                            </div>
+        
+                                            <div class="form-group col-12 col-md-8">
+                                                <label for="nombreLista"><strong>Nombre lista</strong></label>
+                                                <input type="text" class="form-control" id="nombreLista" name="nombreLista"
+                                                    placeholder="Ingrese el nombre para el listado de Array"
+                                                    formControlName="nombreLista" [(ngModel)]="subParametroServicio.nombreColumna"
+                                                    [ngClass]="{'is-invalid': fGeneral.get('nombreLista').errors && fGeneral.get('nombreLista').dirty ,'is-valid': !fGeneral.get('nombreLista').errors}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="button" class="btn btn-primary mr-2" (click)="volver()">
+                            Volver
+                        </button>
+                        <button type="button" class="btn btn-primary pull-right" [disabled]="fGeneral.invalid"
+                            (click)="irRegistrar()">
+                            Registrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/.row-->
+
+
+    </div>
+</form>
+<app-ventana-modal #alerta></app-ventana-modal>

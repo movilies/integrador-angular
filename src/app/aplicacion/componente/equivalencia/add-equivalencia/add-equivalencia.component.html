@@ -1,0 +1,126 @@
+<form method="POST" [formGroup]="fGeneral">
+    <div class="animated fadeIn container-fluid">
+        <div class="row">
+            <!--/.col-->
+            <div class="col-12 col-md-6 pr-md-0">
+                <div class="card m-0">
+                    <div class="card-header">
+                        <strong>Equivalencia de entidad</strong>
+                    </div>
+                    <div class="card-body">
+                        
+                        <div class="row">
+                            <div class="form-group col-12">
+                                <label for="nombre">Nombre</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre"
+                                    placeholder="Ingrese el nombre que represente a la entidad" formControlName="nombre"
+                                    [(ngModel)]="entidadEquivalencia.nombre"
+                                    [ngClass]="{'is-invalid': fGeneral.get('nombre').errors && fGeneral.get('nombre').dirty ,'is-valid': !fGeneral.get('nombre').errors}"
+                                    required autofocus>
+                                <div class="invalid-feedback" *ngIf="fGeneral.get('nombre').hasError('required')">
+                                    <small>Campo requerido</small></div>
+                            </div>
+
+                            <div class="form-group col-11">
+                                <label for="entidad">Entidad</label>
+                                <textarea id="entidad" name="entidad" rows="3" class="form-control"
+                                    placeholder="Ingrese el nombre de la entidad con su esquema, ej: ESQUEMA.TABLA"
+                                    formControlName="entidad" [(ngModel)]="entidadEquivalencia.entidad"
+                                    (change)="limpiarDetAutomaticos()"></textarea>
+                            </div>
+
+                            <div class="col-1 boton-enter">
+                                <a href="javascript:;" (click)="cargarAtributos()"><i class="fa fa-sign-in" aria-hidden="true"></i>                                </a>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="descripcion">Descripción</label>
+                                <textarea id="descripcion" name="descripcion" rows="3" class="form-control"
+                                    placeholder="Breve descripción de la equivalencia" formControlName="descripcion"
+                                    [(ngModel)]="entidadEquivalencia.descripcion"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="form-group col-12">
+                                <label for="conexion">Conexión</label>
+                                <select class="form-control" id="conexion" formControlName="conexion"
+                                    [(ngModel)]="entidadEquivalencia.idConexionJdbc"
+                                    (ngModelChange)="cargarAtributos()">
+                                    <option value="-1"></option>
+                                    <option *ngFor="let param of listaConexiones; let i=index;" value="{{param.id}}">{{param.nombre}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <tabset *ngIf="mostrar; else elseBlock">
+                    <tab heading="Atributos simples">
+                        <app-add-detalleeq *ngIf="reRender" [estructuraEntidad]="estructuraEntidad" [entidadEquivalencia]="entidadEquivalencia"></app-add-detalleeq>
+                    </tab>
+                    <tab heading="Atributos compuestos">
+                        <app-add-compuesto [entidadEquivalencia]="entidadEquivalencia"></app-add-compuesto>
+                    </tab>
+
+                    <tab heading="Plantilla de datos" *ngIf="isModificar">
+                            
+                        <input type="hidden" formControlName="descargar"  [(ngModel)] ="urlzip">
+                            <a #descargarh5 href="{{urlFichero}}" download="{{entidadEquivalencia.nombre}}"></a>
+                            
+                            <div class="alert alert-success" role="alert">
+                                <div class="row">
+                                    <div class="col-2  text-center">
+                                        <i class="fa fa-upload fa-3x" aria-hidden="true" style="cursor:pointer" (click)="irEquivalencia()"></i>
+                                    </div>
+                                    <div class="col-10">
+                                        En este botón podrá cargar un archivo con la estructura de las equivalencias (simples o compuestas), el
+                                        proceso eliminara los registros anteriores y dejará como definitivos los que encuentre en la plantilla que
+                                        cargue al sistema.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info" role="alert">
+                                <div class="row">
+                                    <div class="col-2  text-center">
+                                        <i class="fa fa-download fa-3x" aria-hidden="true" style="cursor:pointer" (click)="descargar()"></i>
+                                    </div>
+                                    <div class="col-10">
+                                        En este botón podrá descargar los datos registrados en el sistema con el objetivo de editarlos de acuerdo a
+                                        las características particulares. De tal manera que pueda subir esta plantilla nuevamente con las
+                                        modificaciones requeridas.
+                                    </div>
+                                </div>
+                            </div>
+
+                    </tab>
+
+                </tabset>
+                <ng-template #elseBlock>
+                    <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                        <div class="spinner-grow text-info" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="sr-only">Cargando...</span>
+                        </div>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+        <!--/.row-->
+        <div class="row my-2">
+            <div class="col-12"><div class="borde-arriba"></div></div>
+            <div class="col-12 text-right py-2">
+                <button type="button" class="btn btn-primary pull-right mr-1" [disabled]="fGeneral.invalid"
+                    (click)="irRegistar()">
+                    Registrar
+                </button>
+
+            </div>
+        </div>
+    </div>
+</form>
+<app-ventana-modal #alerta></app-ventana-modal>

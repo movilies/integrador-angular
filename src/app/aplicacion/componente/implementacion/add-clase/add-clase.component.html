@@ -1,0 +1,122 @@
+<form method="POST" [formGroup]="fGeneral">
+    <div class="animated fadeIn">
+        <div class="row">
+
+            <!--/.col-->
+            <div class="col-sm-12">
+
+                <div class="card">
+                    <div class="card-header">
+                        <strong>Clase de implementación </strong>
+                    </div>
+                    <div class="card-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="form-group col-sm-5">
+                                    <label for="codigo">Código</label>
+                                    <input type="text" class="form-control" id="codigo" name="codigo"
+                                        placeholder="Ingrese el código identificador la clase" formControlName="codigo"
+                                        [(ngModel)]="implementacion.codigo"
+                                        [ngClass]="{'is-invalid': fGeneral.get('codigo').errors && fGeneral.get('codigo').dirty ,'is-valid': !fGeneral.get('codigo').errors}"
+                                        required autofocus>
+                                    <div class="invalid-feedback" *ngIf="fGeneral.get('codigo').hasError('required')">
+                                        <small>Campo requerido</small></div>
+                                </div>
+
+                                <div class="form-group col-sm-7">
+                                    <label for="nombre">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre"
+                                        placeholder="Ingrese un nombre para identificar la clase"
+                                        formControlName="nombre" [(ngModel)]="implementacion.nombre"
+                                        [ngClass]="{'is-invalid': fGeneral.get('nombre').errors && fGeneral.get('nombre').dirty ,'is-valid': !fGeneral.get('nombre').errors}"
+                                        required autofocus>
+                                    <div class="invalid-feedback" *ngIf="fGeneral.get('nombre').hasError('required')">
+                                        <small>Campo requerido</small></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-sm-{{numeroColumna}}">
+                                    <label for="tipoServicio">Tipo</label>
+                                    <select class="form-control" id="tipoServicio" formControlName="tipoServicio"
+                                        [(ngModel)]="implementacion.tipoServicio" required 
+                                        (change)="cambiarTipo()"
+                                        >
+                                        <option value="REST">REST</option>
+                                        <option value="SOAP">SOAP</option>
+                                        <option value="GRUPO">GRUPO</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-sm-{{numeroColumna}}" *ngIf="implementacion.tipoServicio =='GRUPO'; else ">
+                                    <label for="estado">Grupo</label>
+                                    <select class="form-control" id="idGrupoLlamado" formControlName="idGrupoLlamado" [(ngModel)]="implementacion.idGrupoLlamado">
+                                        <option *ngFor="let grupo of listaGrupoLlamado;" [value]="grupo.id">{{grupo.nombre}}</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group col-sm-{{numeroColumna}}">
+                                    <label for="estado">Estado</label>
+                                    <select class="form-control" id="estado" formControlName="estado"
+                                        [(ngModel)]="implementacion.estado" required>
+                                        <option value="ACTIVO">ACTIVO</option>
+                                        <option value="INACTIVO">INACTIVO</option>
+                                    </select>
+                                </div>
+                               
+
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="form-group col-sm-12">
+                                    <label for="clase">Paquete y nombre de la clase (recurso java)</label>
+                                    <input type="text" class="form-control" id="clase" name="clase"
+                                        placeholder="Ingrese el paquete y el nombre de la clase sin extensión"
+                                        formControlName="clase" [(ngModel)]="implementacion.clase"
+                                        [ngClass]="{'is-invalid': fGeneral.get('clase').errors && fGeneral.get('clase').dirty ,'is-valid': !fGeneral.get('clase').errors}"
+                                        required autofocus>
+                                    <div class="invalid-feedback" *ngIf="fGeneral.get('clase').hasError('required')">
+                                        <small>Campo requerido</small></div>
+                                </div>
+                            </div>
+
+                            
+                            
+
+                            <div class="row">
+
+                                    <div class="col-11">
+                                            <label for="archivozip">Archivo ZIP</label>
+                                            <app-upload-libreria #libreriaZip></app-upload-libreria>
+                                        </div>
+                                <div class="col-1 text-center libreriazipmod">
+                                    <span *ngIf="implementacion.libreriaDinamica">
+                                        <a href="{{implementacion.rutaLibreria}}" download>
+                                            <i class="fa fa-file-archive-o" style="font-size: 17px" aria-hidden="true"></i>
+                                        </a>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card-footer p-1">
+                        <button type="button" class="btn btn-primary pull-right mr-1" [disabled]="fGeneral.invalid"
+                            (click)="irRegistar()">
+                            Registrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/.row-->
+    </div>
+
+    <ng-template #elseBlock><input type="hidden" id="idGrupoLlamado" formControlName="idGrupoLlamado" [(ngModel)]="implementacion.idGrupoLlamado"></ng-template>
+
+</form>
+<app-ventana-modal #alerta></app-ventana-modal>
